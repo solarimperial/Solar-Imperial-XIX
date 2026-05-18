@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Imperial XIX - Um portal para o Rio Antigo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --dark-stone: #2D1B14;
+            --warm-cream: #F8F1E9;
+            --shadow-deep: rgba(0,0,0,0.7);
+            --shadow-soft: rgba(0,0,0,0.3);
+            --accent-green: #4A7C59;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a0f0b 0%, #2d1b14 100%);
+            color: var(--warm-cream);
+            overflow-x: hidden;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, var(--shadow-deep) 100%);
+            z-index: 1;
+        }
+
+        /* Replace this image - hero-image.jpg */
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #2D1B14, #8B4513),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="75" cy="75" r="1.5" fill="%23ffffff" opacity="0.05"/><circle cx="50" cy="10" r="0.8" fill="%23D4AF37" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            background-size: cover;
+            background-position: center;
+            filter: blur(0px) contrast(1.1);
+            animation: heroFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: scale(1) translateY(0); }
+            50% { transform: scale(1.05) translateY(-10px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 90%;
+            padding: 0 5%;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease-out forwards;
+            text-shadow: 0 4px 20px var(--shadow-deep);
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.1rem, 4vw, 2rem);
+            font-weight: 400;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease-out 0.3s forwards;
+        }
+
+        .hero .microtext {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            font-style: italic;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1.2s ease-out 0.6s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* LANGUAGE SELECTOR */
+        .lang-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .lang-btn.active, .lang-btn:hover {
+            border-color: var(--primary-gold);
+            background: rgba(212,175,55,0.2);
+            transform: scale(1.05);
+        }
+
+        /* QUICK ACTIONS */
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease-out 0.9s forwards;
+        }
+
+        .quick-btn {
+            padding: 12px 24px;
+            background: rgba(212,175,55,0.15);
+            border: 2px solid rgba(212,175,55,0.4);
+            color: var(--warm-cream);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-size: 0.95rem;
+        }
+
+        .quick-btn:hover {
+            background: var(--primary-gold);
+            color: var(--dark-stone);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212,175,55,0.4);
+        }
+
+        /* NAVIGATION */
+        .main-nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+            padding: 15px;
+            background: rgba(45,27,20,0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-btn {
+            padding: 12px 18px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: var(--warm-cream);
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 70px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(45deg, var(--primary-gold), #F4D03F);
+            color: var(--dark-stone);
+        }
+
+        .nav-btn:hover:not(.active) {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            background: currentColor;
+            mask-size: contain;
+            mask-position: center;
+            mask-repeat: no-repeat;
+        }
+
+        .nav-stay .nav-icon { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9a5.002 5.002 0 006.001 0M6 7l6-2m6 2l3-1m-3 1v10M19.81 18A2.18 2.18 0 0112 16.36l-1-.11'/%3E%3C/svg%3E"); }
+        .nav-location .nav-icon { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z'/%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M15 11a3 3 0 11-6 0 3 3 0 016 0z'/%3E%3C/svg%3E"); }
+        .nav-explore .nav-icon { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7'/%3E%3C/svg%3E"); }
+        .nav-transport .nav-icon { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M17.657 18.657A8 8 0 016.343 7.343S7 9 7 12a8 8 0 0016 0c0-3-1-4.657-2.343-5.657z'/%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M9 12l2 2 4-4m0 0l-4 4m4-4v12m-4 0H9m12 0h-4m-6 0h-4'/%3E%3C/svg%3E"); }
+        .nav-faq .nav-icon { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'/%3E%3C/svg%3E"); }
+        .nav-contact .nav-icon { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M3 8l7.27 4.182c.674.386 1.45.62 2.26.71.81.09 1.64-.11 2.38-.48L21 8M3 15l7.27-4.182c.674-.386 1.45-.62 2.26-.71.81-.09 1.64.11 2.38.48L21 15M3 21l7.27-4.182c.674-.386 1.45-.62 2.26-.71.81-.09 1.64.11 2.38.48L21 21'/%3E%3C/svg%3E"); }
+
+        /* SECTIONS */
+        .section {
+            padding: 80px 20px;
+            min-height: 100vh;
+            display: none;
+            opacity: 0;
+            transform: translateY(30px);
+            position: relative;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeInSection 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInSection {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--warm-cream);
+        }
+
+        /* CHECK-IN SECTION */
+        .checkin-image {
+            /* Replace this image - checkin.jpg */
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(45deg, var(--dark-stone), #654321),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="%23D4AF37" opacity="0.3"/><circle cx="80" cy="30" r="1.5" fill="%23ffffff" opacity="0.2"/><rect x="10" y="70" width="80" height="20" rx="10" fill="%23D4AF37" opacity="0.1"/></svg>');
+            background-size: cover, 100px 100px;
+            background-position: center;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 60px var(--shadow-deep);
+        }
+
+        .instruction-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .instruction {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            border-left: 4px solid var(--primary-gold);
+            transition: transform 0.3s ease;
+        }
+
+        .instruction:hover {
+            transform: translateX(10px);
+        }
+
+        .instruction-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-gold);
+            color: var(--dark-stone);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        /* NATURE SECTION */
+        .nature-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .nature-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+            animation: slideInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .nature-item:nth-child(1) { animation-delay: 0.1s; }
+        .nature-item:nth-child(2) { animation-delay: 0.2s; }
+        .nature-item:nth-child(3) { animation-delay: 0.3s; }
+        .nature-item:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-green), #90EE90);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        /* MOMENTS SECTION */
+        .moments-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .moment-card {
+            position: relative;
+            height: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px var(--shadow-deep);
+            transition: transform 0.4s ease;
+        }
+
+        .moment-card:hover {
+            transform: scale(1.02);
+        }
+
+        /* Replace these images:
+           moments-sunrise.jpg, moments-sunset.jpg, moments-night.jpg */
+        .moment-sunrise { background: linear-gradient(135deg, #FF6B35, #F7931E), url('data:image/svg+xml,<svg...'); }
+        .moment-sunset { background: linear-gradient(135deg, #FF8E53, #D4AF37), url('data:image/svg+xml,<svg...'); }
+        .moment-night { background: linear-gradient(135deg, #2D1B14, #1A0F0B), url('data:image/svg+xml,<svg...'); }
+
+        .moment-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, var(--shadow-deep));
+            padding: 2rem 1.5rem 1.5rem;
+        }
+
+        .moment-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* EXPLORE SECTION */
+        .explore-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .explore-card {
+            /* Replace these images: restaurantes.jpg, cafes.jpg, praias.jpg, noite.jpg */
+            height: 200px;
+            background: linear-gradient(45deg, var(--dark-stone), #654321);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .explore-card:nth-child(1) { background-image: linear-gradient(45deg, rgba(212,175,55,0.3), rgba(255,140,0,0.3)); }
+        .explore-card:nth-child(2) { background-image: linear-gradient(45deg, rgba(74,124,89,0.3), rgba(144,238,144,0.3)); }
+        .explore-card:nth-child(3) { background-image: linear-gradient(45deg, rgba(30,144,255,0.3), rgba(135,206,250,0.3)); }
+        .explore-card:nth-child(4) { background-image: linear-gradient(45deg, rgba(75,0,130,0.3), rgba(147,112,219,0.3)); }
+
+        .explore-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px var(--shadow-deep);
+        }
+
+        .explore-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, var(--shadow-deep));
+            padding: 1.5rem 1rem 1rem;
+        }
+
+        .explore-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background: var(--primary-gold);
+            color: var(--dark-stone);
+            border: none;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .explore-card:hover .explore-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* LOCATION SECTION */
+        .location-container {
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Replace this image - location.jpg */
+        .location-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(45deg, #2D1B14, #1A0F0B),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20 80 Q50 60 80 80 T50 40 T20 80 Z" fill="%23D4AF37" opacity="0.3"/><circle cx="50" cy="50" r="3" fill="white" opacity="0.5"/></svg>');
+            background-size: cover, 100px 100px;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .airplane-path {
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 2px;
+            height: 60%;
+            background: linear-gradient(to bottom, transparent, var(--primary-gold));
+            animation: drawPath 3s ease-out infinite;
+        }
+
+        .airplane {
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 24px;
+            height: 24px;
+            background: var(--primary-gold);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 70%);
+            animation: flyPath 3s ease-out infinite;
+        }
+
+        @keyframes drawPath {
+            from { height: 0; }
+            to { height: 60%; }
+        }
+
+        @keyframes flyPath {
+            0% { left: 10%; top: 20%; }
+            100% { left: 80%; top: 80%; }
+        }
+
+        .maps-btn {
+            padding: 15px 40px;
+            background: var(--primary-gold);
+            color: var(--dark-stone);
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212,175,55,0.4);
+        }
+
+        .maps-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212,175,55,0.6);
+        }
+
+        /* FLOATING WHATSAPP */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(37,211,102,0.4);
+            z-index: 1000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(37,211,102,0); }
+            100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+        }
+
+        /* MUSIC BUTTON */
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .music-btn.active {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+        }
+
+        /* BACK BUTTON */
+        .back-btn {
+            position: fixed;
+            top: 80px;
+            left: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.7);
+            border: none;
+            color: white;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            background: var(--primary-gold);
+            color: var(--dark-stone);
+            transform: scale(1.1);
+        }
+
+        /* RESPONSIVE */
+        @media (min-height: 800px) {
+            .section {
+                padding: 120px 20px;
+            }
+        }
+
+        /* DECORATIVE ELEMENTS */
+        .decor-leaves {
+            position: absolute;
+            top: 10%;
+            right: 10%;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, var(--accent-green) 20%, transparent);
+            border-radius: 50% 0;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(180deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero section active">
+        <div class="hero-background"></div>
+        <div class="lang-selector">
+            <button class="lang-btn active" data-lang="pt">🇧🇷</button>
+            <button class="lang-btn" data-lang="es">🇪🇸</button>
+            <button class="lang-btn" data-lang="en">🇺🇸</button>
+        </div>
+        
+        <div class="hero-content">
+            <h1 data-pt="Solar Imperial XIX" data-es="Solar Imperial XIX" data-en="Solar Imperial XIX">Solar Imperial XIX</h1>
+            <div class="subtitle" data-pt="Um portal para o Rio Antigo" data-es="Un portal al Río Antiguo" data-en="A portal to Old Rio">Um portal para o Rio Antigo</div>
+            <div class="microtext" data-pt="“Entre dois séculos, o tempo desacelera.”" 
+                 data-es="“Entre dos siglos, el tiempo se desacelera.”" 
+                 data-en="“Between two centuries, time slows down.”">“Entre dois séculos, o tempo desacelera.”</div>
+            
+            <div class="quick-actions">
+                <a href="#checkin" class="quick-btn" data-pt="Iniciar chegada" data-es="Iniciar llegada" data-en="Start arrival">Iniciar chegada</a>
+                <a href="#" class="quick-btn" data-pt="WiFi" data-es="WiFi" data-en="WiFi">WiFi</a>
+                <a href="#contact" class="quick-btn" data-pt="Contato" data-es="Contacto" data-en="Contact">Contato</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHECK-IN SECTION -->
+    <section id="checkin" class="section">
+        <button class="back-btn" onclick="showSection('hero')">←</button>
+        <div class="decor-leaves"></div>
+        
+        <h2 class="section-title" data-pt="Sua chegada ao século XIX" data-es="Tu llegada al siglo XIX" data-en="Your arrival to the 19th century">Sua chegada ao século XIX</h2>
+        
+        <div class="checkin-image"></div>
+        
+        <p data-pt="O Uber o deixa no presente. Ao cruzar os muros de pedra, o silêncio toma conta." 
+           data-es="Uber te deja en el presente. Al cruzar los muros de piedra, el silencio toma cuenta." 
+           data-en="Uber drops you in the present. As you cross the stone walls, silence takes over.">O Uber o deixa no presente. Ao cruzar os muros de pedra, o silêncio toma conta.</p>
+        
+        <div class="instruction-list">
+            <div class="instruction">
+                <div class="instruction-number">1</div>
+                <div data-pt="Toque na porta" data-es="Toca la puerta" data-en="Knock on the door">Toque na porta</div>
+            </div>
+            <div class="instruction">
+                <div class="instruction-number">2</div>
+                <div data-pt="Aguarde" data-es="Espera" data-en="Wait">Aguarde</div>
+            </div>
+            <div class="instruction">
+                <div class="instruction-number">3</div>
+                <div data-pt="Entre com calma" data-es="Entra con calma" data-en="Enter calmly">Entre com calma</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NATURE SECTION -->
+    <section id="nature" class="section">
+        <button class="back-btn" onclick="showSection('hero')">←</button>
+        
+        <!-- Replace this image - nature.jpg -->
+        <div class="checkin-image" style="height: 400px; margin-bottom: 2rem;"></div>
+        
+        <h2 class="section-title" data-pt="Natureza do Solar" data-es="Naturaleza del Solar" data-en="Solar Nature">Natureza do Solar</h2>
+        
+        <p data-pt="A natureza também habita aqui. Animais e plantas fazem parte do espaço." 
+           data-es="La naturaleza también habita aquí. Animales y plantas forman parte del espacio." 
+           data-en="Nature also lives here. Animals and plants are part of the space.">A natureza também habita aqui. Animais e plantas fazem parte do espaço.</p>
+        
+        <div class="nature-grid">
+            <div class="nature-item">
+                <div class="nature-icon">🐒</div>
+                <div><strong data-pt="Macacos">Macacos</strong><br data-pt="Alimente apenas com frutas naturais.">Alimente apenas com frutas naturais.</div>
+            </div>
+            <div class="nature-item">
+                <div class="nature-icon">🐦</div>
+                <div><strong data-pt="Pássaros">Pássaros</strong><br data-pt="Respeite seu espaço.">Respeite seu espaço.</div>
+            </div>
+            <div class="nature-item">
+                <div class="nature-icon">🐢</div>
+                <div><strong data-pt="Tartaruga">Tartaruga</strong><br data-pt="Não perturbe.">Não perturbe.</div>
+            </div>
+            <div class="nature-item">
+                <div class="nature-icon">🐕</div>
+                <div><strong data-pt="Cão da casa">Cão da casa</strong><br data-pt="Nosso guardião silencioso.">Nosso guardião silencioso.</div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <p data-pt="Alimente apenas com frutas naturais. Evite alimentos industrializados." 
+               data-es="Alimenta solo con frutas naturales. Evita alimentos industrializados." 
+               data-en="Feed only with natural fruits. Avoid industrialized food.">Alimente apenas com frutas naturais. Evite alimentos industrializados.</p>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience" class="section">
+        <button class="back-btn" onclick="showSection('hero')">←</button>
+        
+        <!-- Replace this image - experience.jpg -->
+        <div class="checkin-image" style="height: 400px; margin-bottom: 2rem;"></div>
+        
+        <h2 class="section-title" data-pt="Experiência do Solar" data-es="Experiencia del Solar" data-en="Solar Experience">Experiência do Solar</h2>
+        
+        <div class="moments-grid">
+            <div class="moment-card moment-sunrise">
+                <div class="moment-overlay">
+                    <div class="moment-title" data-pt="Manhã" data-es="Mañana" data-en="Morning">Manhã</div>
+                    <p data-pt="O dia começa com o canto do galo." data-es="El día empieza con el canto del gallo." data-en="The day begins with the rooster's song.">O dia começa com o canto do galo.</p>
+                </div>
+            </div>
+            <div class="moment-card moment-sunset">
+                <div class="moment-overlay">
+                    <div class="moment-title" data-pt="Tarde" data-es="Tarde" data-en="Afternoon">Tarde</div>
+                    <p data-pt="O tempo desacelera entre luz e sombra." data-es="El tiempo se desacelera entre luz y sombra." data-en="Time slows between light and shadow.">O tempo desacelera entre luz e sombra.</p>
+                </div>
+            </div>
+            <div class="moment-card moment-night">
+                <div class="moment-overlay">
+                    <div class="moment-title" data-pt="Noite" data-es="Noche" data-en="Night">Noite</div>
+                    <p data-pt="O silêncio é absoluto, acompanhado por grilos." data-es="El silencio es absoluto, acompañado por grillos." data-en="Silence is absolute, accompanied by crickets.">O silêncio é absoluto, acompanhado por grilos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MOMENTS SECTION -->
+    <section id="moments" class="section">
+        <button class="back-btn" onclick="showSection('hero')">←</button>
+        
+        <h2 class="section-title" data-pt="Momentos do Solar" data-es="Momentos del Solar" data-en="Solar Moments">Momentos do Solar</h2>
+        
+        <div class="moments-grid">
+            <!-- Replace these images: moments-sunrise.jpg, moments-sunset.jpg, moments-night.jpg -->
+            <div class="moment-card moment-sunrise">
+                <div class="moment-overlay">
+                    <div class="moment-title" data-pt="Amanhecer" data-es="Amanecer" data-en="Sunrise">Amanhecer</div>
+                    <p data-pt="Um novo dia nasce sem pressa." data-es="Un nuevo día nace sin prisa." data-en="A new day is born without hurry.">Um novo dia nasce sem pressa.</p>
+                </div>
+            </div>
+            <div class="moment-card moment-sunset">
+                <div class="moment-overlay">
+                    <div class="moment-title" data-pt="Entardecer" data-es="Atardecer" data-en="Sunset">Entardecer</div>
+                    <p data-pt="O céu pinta o tempo em tons quentes." data-es="El cielo pinta el tiempo en tonos cálidos." data-en="The sky paints time in warm tones.">O céu pinta o tempo em tons quentes.</p>
+                </div>
+            </div>
+            <div class="moment-card moment-night">
+                <div class="moment-overlay">
+                    <div class="moment-title" data-pt="Noite" data-es="Noche" data-en="Night">Noite</div>
+                    <p data-pt="O mundo desacelera completamente." data-es="El mundo se desacelera completamente." data-en="The world slows down completely.">O mundo desacelera completamente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPLORE SECTION -->
+    <section id="explore" class="section">
+        <button class="back-btn" onclick="showSection('hero')">←</button>
+        
+        <h2 class="section-title" data-pt="Explorar" data-es="Explorar" data-en="Explore">Explorar</h2>
+        
+        <div class="explore-grid">
+            <!-- Replace these images: restaurantes.jpg, cafes.jpg, praias.jpg, noite.jpg -->
+            <div class="explore-card">
+                <div class="explore-overlay">
+                    <div class="moment-title" data-pt="Restaurantes" data-es="Restaurantes" data-en="Restaurants">Restaurantes</div>
+                    <p data-pt="Sabores que contam histórias." data-es="Sabores que cuentan historias." data-en="Flavors that tell stories.">Sabores que contam histórias.</p>
+                </div>
+                <button class="explore-btn" data-pt="Explorar" data-es="Explorar" data-en="Explore">Explorar</button>
+            </div>
+            <div class="explore-card">
+                <div class="explore-overlay">
+                    <div class="moment-title" data-pt="Cafés" data-es="Cafés" data-en="Cafes">Cafés</div>
+                    <p data-pt="Conversas que duram horas." data-es="Conversaciones que duran horas." data-en="Conversations that last hours.">Conversas que duram horas.</p>
+                </div>
+                <button class="explore-btn" data-pt="Explorar" data-es="Explorar" data-en="Explore">Explorar</button>
+            </div>
+            <div class="explore-card">
+                <div class="explore-overlay">
+                    <div class="moment-title" data-pt="Praias" data-es="Playas" data-en="Beaches">Praias</div>
+                    <p data-pt="Onde o mar encontra o céu." data-es="Donde el mar encuentra el cielo." data-en="Where sea meets sky.">Onde o mar encontra o céu.</p>
+                </div>
+                <button class="explore-btn" data-pt="Explorar" data-es="Explorar" data-en="Explore">Explorar</button>
+            </div>
+            <div class="explore-card">
+                <div class="explore-overlay">
+                    <div class="moment-title" data-pt="Vida noturna" data-es="Vida nocturna" data-en="Nightlife">Vida noturna</div>
+                    <p data-pt="Ritmos que não param." data-es="Ritmos que no paran." data-en="Rhythms that never stop.">Ritmos que não param.</p>
+                </div>
+                <button class="explore-btn" data-pt="Explorar" data-es="Explorar" data-en="Explore">Explorar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATION SECTION -->
+    <section id="location" class="section">
+        <button class="back-btn" onclick="showSection('hero')">←</button>
+        
+        <h2 class="section-title" data-pt="Localização" data-es="Ubicación" data-en="Location">Localização</h2>
+        
+        <div class="location-container">
+            <!-- Replace this image - location.jpg -->
+            <div class="location-image">
+                <div class="airplane-path"></div>
+                <div class="airplane"></div>
+            </div>
+            <button class="maps-btn" data-pt="Abrir Google Maps" data-es="Abrir Google Maps" data-en="Open Google Maps">🗺 Abrir Google Maps</button>
+        </div>
+    </section>
+
+    <!-- TRANSPORT SECTION -->
+    <section id="transport" class="section">
+        <button class="back-btn" onclick="showSection('hero')">←</button>
+        
+        <h2 class="section-title" data-pt="Transporte" data-es="Transporte" data-en="Transport">Transporte</h2>
+        
+        <div style="max-width: 500px; margin: 0 auto; text-align: center;">
+            <p data-pt="Uber, Táxi, Transfer privativo.<br>Estamos a 25min do Santos Dumont e 45min do Galeão." 
+               data-es="Uber, Taxi, Transfer privado.<br>Estamos a 25min del Santos Dumont y 45min del Galeão." 
+               data-en="Uber, Taxi, Private transfer.<br>We're 25min from Santos Dumont and 45min from Galeão.">Uber, Táxi, Transfer privativo.<br>Estamos a 25min do Santos Dumont e 45min do Galeão.</p>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="section">
+        <button class="back-btn" onclick="showSection('hero')">←</button>
+        
+        <h2 class="section-title" data-pt="FAQ" data-es="FAQ" data-en="FAQ">FAQ</h2>
+        
+        <div style="max-width: 600px; margin: 0 auto;">
+            <div class="instruction" style="margin-bottom: 1rem;">
+                <div class="instruction-number" style="background: var(--accent-green); color: white;">Q</div>
+                <div><strong data-pt="Horário de check-in/out?">Horário de check-in/out?</strong><br>
+                <small data-pt="Check-in: 14h | Check-out: 11h (flexível mediante disponibilidade)">Check-in: 14h | Check-out: 11h (flexível mediante disponibilidade)</small></div>
+            </div>
+            <div class="instruction" style="margin-bottom: 1rem;">
+                <div class="instruction-number" style="background: var(--accent-green); color: white;">Q</div>
+                <div><strong data-pt="É permitido animais?">É permitido animais?</strong><br>
+                <small data-pt="Nossos hóspedes animais são bem-vindos.">Nossos hóspedes animais são bem-vindos.</small></div>
+            </div>
+            <div class="instruction">
+                <div class="instruction-number" style="background: var(--accent-green); color: white;">Q</div>
+                <div><strong data-pt="WiFi disponível?">WiFi disponível?</strong><br>
+                <small data-pt="Sim, senha: SOLARXIX">Sim, senha: SOLARXIX</small></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section">
+        <button class="back-btn" onclick="showSection('hero')">←</button>
+        
+        <h2 class="section-title" data-pt="Contato" data-es="Contacto" data-en="Contact">Contato</h2>
+        
+        <div style="max-width: 400px; margin: 0 auto; text-align: center;">
+            <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem;">
+                <a href="https://wa.me/5511999999999" class="quick-btn" style="background: #25D366; border-color: #25D366; font-size: 1.2rem;">📱 WhatsApp</a>
+                <a href="tel:+5511999999999" class="quick-btn" style="background: var(--primary-gold); border-color: var(--primary-gold);">📞 Ligar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- NAVIGATION -->
+    <nav class="main-nav">
+        <button class="nav-btn nav-stay" onclick="showSection('checkin')">
+            <div class="nav-icon"></div>
+            <span data-pt="Estadia" data-es="Estadía" data-en="Stay">Estadia</span>
+        </button>
+        <button class="nav-btn nav-location" onclick="showSection('location')">
+            <div class="nav-icon"></div>
+            <span data-pt="Localização" data-es="Ubicación" data-en="Location">Localização</span>
+        </button>
+        <button class="nav-btn nav-explore" onclick="showSection('explore')">
+            <div class="nav-icon"></div>
+            <span data-pt="Explorar" data-es="Explorar" data-en="Explore">Explorar</span>
+        </button>
+        <button class="nav-btn nav-transport" onclick="showSection('transport')">
+            <div class="nav-icon"></div>
+            <span data-pt="Transporte" data-es="Transporte" data-en="Transport">Transporte</span>
+        </button>
+        <button class="nav-btn nav-faq" onclick="showSection('faq')">
+            <div class="nav-icon"></div>
+            <span data-pt="FAQ" data-es="FAQ" data-en="FAQ">FAQ</span>
+        </button>
+        <button class="nav-btn nav-contact" onclick="showSection('contact')">
+            <div class="nav-icon"></div>
+            <span data-pt="Contato" data-es="Contacto" data-en="Contact">Contato</span>
+        </button>
+    </nav>
+
+    <!-- FLOATING BUTTONS -->
+    <button class="music-btn" id="musicToggle" title="Ambiente sonoro">🎵</button>
+    <a href="https://wa.me/5511999999999" class="whatsapp-float" title="WhatsApp">📱</a>
+
+    <audio id="ambientAudio" loop>
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBS/9/LBeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBS/9/LBeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBS/9/LBeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBS/9/" type="audio/wav">
+    </audio>
+
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update nav active state
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            if (sectionId !== 'hero') {
+                document.querySelector(`[onclick="showSection('${sectionId}')"]`).classList.add('active');
+            }
+        }
+
+        // Language switching
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelector('.lang-btn.active').classList.remove('active');
+                btn.classList.add('active');
+                updateLanguage(btn.dataset.lang);
+            });
+        });
+
+        function updateLanguage(lang) {
+            document.querySelectorAll('[data-pt]').forEach(el => {
+                el.textContent = el.dataset[lang] || el.dataset.pt;
+            });
+        }
+
+        // Music system
+        const musicBtn = document.getElementById('musicToggle');
+        const ambientAudio = document.getElementById('ambientAudio');
+        
+        musicBtn.addEventListener('click', () => {
+            if (ambientAudio.paused) {
+                ambientAudio.play().catch(() => {
+                    // Fallback for mobile browsers
+                    alert('Toque novamente para ativar o som ambiente');
+                });
+                musicBtn.classList.add('active');
+                musicBtn.title = 'Desativar som ambiente';
+            } else {
+                ambientAudio.pause();
+                musicBtn.classList.remove('active');
+                musicBtn.title = 'Ativar som ambiente';
+            }
+        });
+
+        // Smooth scroll for quick actions
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                showSection(targetId);
+            });
+        });
+
+        // Explore card interactions
+        document.querySelectorAll('.explore-card').forEach((card, index) => {
+            card.style.backgroundImage = `linear-gradient(45deg, rgba(212,175,55,0.4), rgba(255,140,0,0.4)), 
+                                         url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><rect width="300" height="200" fill="%23ffffff" opacity="0.1"/></svg>')`;
+        });
+
+        // Image replacement instructions
+        console.log(`
+        🚨 REPLACE THESE IMAGES 🚨
+
+        hero-image.jpg → .hero-background
+        checkin.jpg → .checkin-image (checkin section)
+        nature.jpg → .checkin-image (nature section) 
+        experience.jpg → .checkin-image (experience section)
+        moments-sunrise.jpg → .moment-sunrise
+        moments-sunset.jpg → .moment-sunset  
+        moments-night.jpg → .moment-night
+        location.jpg → .location-image
+        restaurantes.jpg → .explore-card:nth-child(1)
+        cafes.jpg → .explore-card:nth-child(2)
+        praias.jpg → .explore-card:nth-child(3)
+        noite.jpg → .explore-card:nth-child(4)
+
+        Use: background-image: url('your-image.jpg'); background-size: cover;
+        `);
+
+        // PWA Ready
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('data:text/javascript;base64,...');
+            });
+        }
+    </script>
+</body>
+</html>
